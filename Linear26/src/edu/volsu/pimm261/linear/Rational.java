@@ -141,4 +141,8 @@ public Rational getUnit() {
 	return new Rational(1);
 }
 
+public static Rational ZERO() {
+	return new Rational(0);
+}
+
 }

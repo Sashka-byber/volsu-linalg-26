@@ -1,9 +1,11 @@
 package src.edu.volsu.pimm261.linear;
 
+import java.util.stream.IntStream;
+
 public class Test {
 
 	public static void main (String[] args) {
-		t6();		
+		t11();		
 		
 	//	testBoshchenko();
 	}
@@ -66,6 +68,26 @@ public class Test {
 		System.out.println(VectorSpace.scalarProduct(v1, v2));
 	}
 	
+	public static void t7() {
+		VectorSpace.printStream();
+	}
 	
+	public static void t8() {
+		IntStream.range(0, 10).mapToObj(i -> new Rational(i,2)).forEach(q->System.out.println(q));
+	}
 	
+	public static void t9() {
+		boolean b = IntStream.range(0, 10).noneMatch(i -> (i>9));
+		System.out.println(b);
+	}
+	
+	public static void t10() {
+		Integer s = IntStream.range(0, 10).sum();
+		System.out.println(s);
+	}
+	
+	public static void t11() {
+		Rational s = IntStream.range(0, 10).mapToObj(i -> new Rational(i,2)).reduce(Rational.ZERO(), (i,j)-> i.add(j));
+		System.out.println(s);
+	}
 }
