@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class VectorSpace<T extends IField<T>> implements Cloneable{
 	protected ArrayList<T> components;
@@ -230,6 +231,13 @@ public VectorSpace<T> clone() {
 		public static void printStream() {
 			IntStream.range(0, 10).filter(i -> (i%2==0)).forEach(i -> System.out.println(i));
 		}
-
+		
+		public static <T extends IField<T>> VectorSpace<T> createVectorConstant(int dimension, T value) {
+	        return new VectorSpace<T>(
+	            Stream.generate(() -> value)
+	            .limit(dimension)
+	            .collect(java.util.stream.Collectors.toCollection(ArrayList::new ))
+	        );
+	    }
 		
 } 		
