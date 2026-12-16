@@ -18,14 +18,14 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		public T getValue(Integer i);
 	}
 	
-	
+	//TASK
 	public VectorSpace<T> buildVectorOld (ImyAction<T> action){
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
 			arr.add( action.getValue(i) );
 		return new VectorSpace<T>(arr);	
 	}
-	
+	//TASK
 	public VectorSpace<T> buildVectorClassic ( IntFunction<T> action){
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -39,6 +39,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return new VectorSpace<T>(arr);
 	}
 	
+	//TASK(?)
 	public VectorSpace<T> add1 (VectorSpace<T> that){
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -74,6 +75,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return buildVector(i -> getAt(i).add(that.getAt(i)));
 	}
 	
+	//TASK
 	public VectorSpace<T> getOpposite1() {
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -85,6 +87,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return buildVector(i -> this.getAt(i).getOpposite());
 	}
 	
+	//TASK
 	public VectorSpace<T> diff1(VectorSpace<T> that) {
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -110,7 +113,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		this.dimension = arr.size();
 }
 
-
+	//TASK
 	public VectorSpace(String str, Function<String,T> parser ) {
 		String[] parts = str.split(";");
 		this.dimension = parts.length;
@@ -121,6 +124,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		}
 	}
 	
+	//TASK
 	public String toString() {
 		String st="";
 		int d = dimension-1;
@@ -130,6 +134,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return st+this.components.get(d);
 	}
 	
+	//TASK
 	public static <T extends IField<T> & Comparable<T>> T scalarProduct(VectorSpace<T> v1, VectorSpace<T> v2){
 	
 		int v1Dimm = v1.getDimension(); 
@@ -156,7 +161,8 @@ public boolean isZero() {
 	}
 	return true;
 }
-		
+
+//TASK
 public static <T extends IField<T> & Comparable<T>> boolean isNonNegative(VectorSpace<T> v) {
 	for (int i = 0; i < v.getDimension(); i++) {
 		T z = v.getAt(0).getZero();
@@ -171,7 +177,7 @@ public VectorSpace<T> clone() {
 	
 }
 	
-	
+	//TASK Горох А.
 	//TODO Найти первую ненулевую координату вектора, начиная с номера i
 	//Горох Алексей
 	public Integer firstNotZeroCoordSinceNumberI(int i){
@@ -193,10 +199,10 @@ public VectorSpace<T> clone() {
 	}
 	
 		//TODO Проверить, все ли координаты вектора неотрицательны - сделан
-	
 		//TODO Проверить, является ли вектор i-м базисным вектором (0<= i < dimension)
 		//TODO Создать вектор-константу (все координаты одинаковы) - Бощенко
 	
+	//TASK
 	//TODO Создать вектор-константу (все координаты одинаковы) | Бощенко Д.А. 2026-11-25
 		public VectorSpace<T> getConstantVector(T value) {
 			ArrayList<T> arr = new ArrayList<>(dimension);
@@ -216,6 +222,7 @@ public VectorSpace<T> clone() {
 		//TODO Дан массив A векторов одной фиксированной размерности и массив C элементов поля. 
 			//Размерности A и С совпадают. Найти линейную комбинацию векторов из A со скалярами из C.
 		
+		//TASK
 		//Создать i-й базисный вектор (у которого на i-м месте стоит 1, а на остальных - нули)Памбухчян
 		public static <T extends IField<T>> VectorSpace<T> basis(int n, int i, T unit){
 			if (n <= 0 || i < 0 || i >= n){
