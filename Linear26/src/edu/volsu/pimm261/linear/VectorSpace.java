@@ -87,11 +87,11 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return buildVector(i -> this.getAt(i).getOpposite());
 	}
 	
-	//TASK
+	//TASK Памбухчян
 	public VectorSpace<T> diff1(VectorSpace<T> that) {
-		ArrayList<T> arr = new ArrayList<T>(dimension);
-		for (int i = 0; i < dimension; i++) 
-			arr.add(this.getAt(i).diff(that.getAt(i)));
+		ArrayList<T> arr = IntStream.range(0, dimesion)
+			.mapToObj(i -> this.getAt(i).diff(that.getAt(i)))
+			.collect(Collectors.toCollection(ArrayList::new));
 		return new VectorSpace<T>(arr);
 	}
 	
