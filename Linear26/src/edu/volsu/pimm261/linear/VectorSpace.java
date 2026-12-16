@@ -25,6 +25,13 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 			arr.add( action.getValue(i) );
 		return new VectorSpace<T>(arr);	
 	}
+	//TASK (Бакланов Иван)
+    public VectorSpace<T> buildVectorClassic(IntFunction<T> action) {
+    ArrayList<T> arr = IntStream.range(0, dimension)
+            .mapToObj(action::apply)
+            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+    return new VectorSpace<T>(arr);
+    }
 	//TASK Бакланов Иван
 	public VectorSpace<T> buildVectorClassic ( IntFunction<T> action){
 		ArrayList<T> arr = new ArrayList<T>(dimension);
