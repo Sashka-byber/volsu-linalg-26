@@ -20,9 +20,9 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 	
 	//TASK Татаров Никита
 	public VectorSpace<T> buildVectorOld (ImyAction<T> action){
-		ArrayList<T> arr = new ArrayList<T>(dimension);
-		for (int i = 0; i < dimension; i++) 
-			arr.add( action.getValue(i) );
+		ArrayList<T> arr = IntStream.range(0, dimension)
+		.mapToObj(action::getValue)
+		.collect(java.util.stream.Collectors.toCollection(ArrayList::new));
 		return new VectorSpace<T>(arr);	
 	}
 	//TASK (Бакланов Иван)
