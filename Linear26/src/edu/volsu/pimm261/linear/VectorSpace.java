@@ -18,14 +18,21 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		public T getValue(Integer i);
 	}
 	
-	//TASK
+	//TASK Татаров Никита
 	public VectorSpace<T> buildVectorOld (ImyAction<T> action){
-		ArrayList<T> arr = new ArrayList<T>(dimension);
-		for (int i = 0; i < dimension; i++) 
-			arr.add( action.getValue(i) );
+		ArrayList<T> arr = IntStream.range(0, dimension)
+		.mapToObj(action::getValue)
+		.collect(java.util.stream.Collectors.toCollection(ArrayList::new));
 		return new VectorSpace<T>(arr);	
 	}
-	//TASK
+	//TASK (Бакланов Иван)
+    public VectorSpace<T> buildVectorClassic(IntFunction<T> action) {
+    ArrayList<T> arr = IntStream.range(0, dimension)
+            .mapToObj(action::apply)
+            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+    return new VectorSpace<T>(arr);
+    }
+	//TASK Бакланов Иван
 	public VectorSpace<T> buildVectorClassic ( IntFunction<T> action){
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -39,7 +46,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return new VectorSpace<T>(arr);
 	}
 	
-	//TASK(?)
+	//TASK (НЕ ДЕЛАТЬ)
 	public VectorSpace<T> add1 (VectorSpace<T> that){
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -75,7 +82,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return buildVector(i -> getAt(i).add(that.getAt(i)));
 	}
 	
-	//TASK
+	//TASK Штиглец Андрей
 	public VectorSpace<T> getOpposite1() {
 		ArrayList<T> arr = new ArrayList<T>(dimension);
 		for (int i = 0; i < dimension; i++) 
@@ -87,11 +94,11 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		return buildVector(i -> this.getAt(i).getOpposite());
 	}
 	
-	//TASK
+	//TASK Айк Памбухчян
 	public VectorSpace<T> diff1(VectorSpace<T> that) {
-		ArrayList<T> arr = new ArrayList<T>(dimension);
-		for (int i = 0; i < dimension; i++) 
-			arr.add(this.getAt(i).diff(that.getAt(i)));
+		ArrayList<T> arr = IntStream.range(0, dimesion)
+			.mapToObj(i -> this.getAt(i).diff(that.getAt(i)))
+			.collect(Collectors.toCollection(ArrayList::new));
 		return new VectorSpace<T>(arr);
 	}
 	
@@ -114,6 +121,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 }
 
 	//TASK Иович Александр 
+	//TASK Иович Александр
 	public VectorSpace(String str, Function<String,T> parser ) {
     String[] parts = str.split(";");
     this.dimension = parts.length;
@@ -123,7 +131,7 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
             .forEach(i -> this.components.add(parser.apply(parts[i])));
 }
 	
-	//TASK
+	//TASK Андрей Кравченко
 	public String toString() {
 		String st="";
 		int d = dimension-1;
@@ -161,7 +169,7 @@ public boolean isZero() {
 	return true;
 }
 
-//TASK
+//DONE
 public static <T extends IField<T> & Comparable<T>> boolean isNonNegative(VectorSpace<T> v) {
 	for (int i = 0; i < v.getDimension(); i++) {
 		T z = v.getAt(0).getZero();
@@ -169,6 +177,12 @@ public static <T extends IField<T> & Comparable<T>> boolean isNonNegative(Vector
 	}
 	return true;
 }
+
+public static <T extends IField<T> & Comparable<T>> boolean isNonNegativeS(VectorSpace<T> v) {
+	T z = v.getAt(0).getZero();
+	return v.components.stream().allMatch(c -> c.compareTo(z) >= 0);
+}
+
 //TODO клонирование
 
 public VectorSpace<T> clone() {
@@ -201,13 +215,11 @@ public VectorSpace<T> clone() {
 		//TODO Проверить, является ли вектор i-м базисным вектором (0<= i < dimension)
 		//TODO Создать вектор-константу (все координаты одинаковы) - Бощенко
 	
-	//TASK
+	//DONE
 	//TODO Создать вектор-константу (все координаты одинаковы) | Бощенко Д.А. 2026-11-25
-		public VectorSpace<T> getConstantVector(T value) {
-			ArrayList<T> arr = new ArrayList<>(dimension);
-			for (int i = 0; i < dimension; i++) {
-			    arr.add(value);
-			}
+		public static <T extends IField<T>> VectorSpace<T> getConstantVector(int dim, T value) {
+			ArrayList<T> arr = new ArrayList<>(dim);
+			IntStream.range(0, dim).forEach(i -> arr.add(value));
 			return new VectorSpace<T>(arr);
 		}
 		
@@ -227,12 +239,21 @@ public VectorSpace<T> clone() {
 			if (n <= 0 || i < 0 || i >= n){
 				throw new IllegalArgumentException("Нужно 0 <= i < n");
 			}
+			VectorSpace<T> z = getConstantVector(n,unit.getZero());
+			z.components.set(i, unit);
+			return z;
+		}		
+		
+		public static <T extends IField<T>> VectorSpace<T> basisAP(int n, int i, T unit){
+			if (n <= 0 || i < 0 || i >= n){
+				throw new IllegalArgumentException("Нужно 0 <= i < n");
+			}
 			ArrayList<T> arr =new ArrayList<T>(n);
 			for (int k = 0; k < n; k++){
 				arr.add((k==i) ? unit.getUnit() : unit.getZero());
 			}
 			return new VectorSpace<T>(arr);
-		}		
+		}
 		
 		public static void printStream() {
 			IntStream.range(0, 10).filter(i -> (i%2==0)).forEach(i -> System.out.println(i));
